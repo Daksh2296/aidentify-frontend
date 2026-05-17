@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AIdentify - Unmask AI</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#" class="logo"><span>A</span>Identify</a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">HOME</a>
+        <a href="#how">HOW IT WORKS</a>
+        <a href="#about">ABOUT</a>
+        <a href="#contact">CONTACT</a>
+        <a href="#" class="signup-btn">SIGN UP →</a>
+      </nav>
+      <button class="hamburger" id="hamburger">☰</button>
+    </div>
+  </header>
+
+  <!-- hero -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <h1>UNMASK <span class="blue">AI</span></h1>
+      <p>Know what's <span class="purple">Real</span>. Instantly</p>
+      <a href="#upload" class="hero-btn">Submit Content</a>
+    </div>
+  </section>
+
+  <!-- how it works -->
+  <section class="how" id="how">
+    <div class="container">
+      <p class="label">PROCESS</p>
+      <h2>How It <span class="blue">Works</span></h2>
+      <p class="sub">Three simple steps to detect AI-generated content</p>
+      <div class="steps">
+        <div class="card">
+          <div class="icon-box">▶</div>
+          <h3>Upload Content</h3>
+          <p>Submit your video, image, audio or text through our secure upload.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box">⏱</div>
+          <h3>AI Scan</h3>
+          <p>Our engine analyzes patterns and semantic signals in milliseconds.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box">✓</div>
+          <h3>Get Results</h3>
+          <p>Receive a confidence score and authenticity breakdown instantly.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- about -->
+  <section class="about" id="about">
+    <div class="container about-grid">
+      <div class="about-visual">
+        <div class="orb"></div>
+        <div class="stats">
+          <div class="stat">
+            <span class="val">99.2<small>%</small></span>
+            <span>Detection Accuracy</span>
+          </div>
+          <div class="stat">
+            <span class="val">50<small>ms</small></span>
+            <span>Avg Response</span>
+          </div>
+          <div class="stat">
+            <span class="val">12<small>+</small></span>
+            <span>AI Models</span>
+          </div>
+        </div>
+      </div>
+      <div class="about-text">
+        <p class="label">ABOUT US</p>
+        <h2>Fighting AI<br><span class="purple">Misinformation</span></h2>
+        <p>AIdentity was built for a world where synthetic media is indistinguishable from reality. We leverage forensic analysis to give individuals and organizations the truth — instantly.</p>
+        <p>Our detection engine cross-references hundreds of authenticity signals across image, video, audio, and text to produce confidence scores you can trust.</p>
+        <div class="tags">
+          <span>Deepfake Detection</span>
+          <span>Text Analysis</span>
+          <span>Audio Forensics</span>
+          <span>Real-Time</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- upload -->
+  <section class="upload" id="upload">
+    <div class="container">
+      <p class="label">DETECTION</p>
+      <h2>Submit <span class="blue">Content</span></h2>
+      <p class="sub">Pick a content type and upload for AI analysis</p>
+
+      <div class="upload-types">
+        <button class="utype" data-t="video">
+          <span class="uicon">▶</span>
+          UPLOAD VIDEO
+        </button>
+        <button class="utype" data-t="image">
+          <span class="uicon">🖼</span>
+          UPLOAD IMAGE
+        </button>
+        <button class="utype" data-t="audio">
+          <span class="uicon">🔊</span>
+          UPLOAD AUDIO
+        </button>
+        <button class="utype active" data-t="text">
+          <span class="uicon">📄</span>
+          UPLOAD TEXT
+        </button>
+        <button class="utype" data-t="file">
+          <span class="uicon">📁</span>
+          UPLOAD FILE
+        </button>
+      </div>
+
+      <!-- text paste area (shown by default since TEXT is active) -->
+      <div id="textInputArea">
+  <div class="textarea-wrapper">
+    <textarea id="pasteText" ...></textarea>
+  </div>
+</div>
+
+      <!-- file dropzone (hidden by default) -->
+      <div class="dropzone" id="dropzone" style="display:none">
+        <p class="drop-main">Drag & drop your file here</p>
+        <p class="drop-sub">or click to browse</p>
+        <input type="file" id="fileInput" hidden />
+        <button class="browse-btn" id="browseBtn">Browse Files</button>
+        <div class="drop-over">Drop it!</div>
+      </div>
+
+      <div style="text-align:center; margin-top: 28px;">
+        <button class="scan-btn" id="scanBtn">SCAN</button>
+      </div>
+
+      <div class="result-box" id="resultBox" style="display:none">
+        <!-- error message -->
+        <p class="error-msg" id="errorMsg" style="display:none"></p>
+
+        <!-- prediction badge -->
+        <div style="text-align:center; margin-bottom: 20px;">
+          <span class="pred-badge" id="predictionBadge"></span>
+        </div>
+
+        <!-- confidence bar -->
+        <div class="result-row">
+          <span>Confidence</span>
+          <div class="bar-track"><div class="bar-fill" id="barFill"></div></div>
+          <span id="pctTxt">0%</span>
+        </div>
+
+        <!-- verdict line -->
+        <p id="verdict" style="text-align:center; margin-top:14px; font-size:0.9rem;"></p>
+
+        <!-- reason -->
+        <div class="reason-box">
+          <p class="reason-label">ANALYSIS</p>
+          <p id="reasonText"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- contact -->
+  <section class="contact" id="contact">
+    <div class="container contact-grid">
+      <div class="contact-info">
+        <p class="label">CONTACT</p>
+        <h2>Get In <span class="purple">Touch</span></h2>
+        <p>Questions about our detection tech, enterprise plans, or partnerships? We'd love to hear from you.</p>
+        <div class="cinfo">
+          <span>✉ hello@aidentity.ai</span>
+          <span>⚡ 24/7 API Support</span>
+        </div>
+      </div>
+      <form class="cform" id="cform" novalidate>
+        <div class="fgroup">
+          <label>Full Name</label>
+          <input type="text" id="fname" placeholder="your name..." />
+          <span class="err" id="fnameErr"></span>
+        </div>
+        <div class="fgroup">
+          <label>Email</label>
+          <input type="email" id="femail" placeholder="aidentify@example.com" />
+          <span class="err" id="femailErr"></span>
+        </div>
+        <div class="fgroup">
+          <label>Subject</label>
+          <input type="text" id="fsubject" placeholder="Enterprise Inquiry" />
+          <span class="err" id="fsubjectErr"></span>
+        </div>
+        <div class="fgroup">
+          <label>Message</label>
+          <textarea id="fmsg" rows="4" placeholder="Tell us more..."></textarea>
+          <span class="err" id="fmsgErr"></span>
+        </div>
+        <button type="submit" class="submit-btn">Send Message →</button>
+        <p class="form-ok" id="formOk" style="display:none">✓ Message sent! We'll reply within 24 hours.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="#" class="logo"><span>A</span>Identity</a>
+        <p style="color:#555; margin-top:10px; font-size:0.85rem;">Know what's Real. Instantly.</p>
+      </div>
+      <div class="flinks">
+        <h4>Navigation</h4>
+        <a href="#home">Home</a>
+        <a href="#how">How It Works</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="flinks">
+        <h4>Legal</h4>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+      <div class="newsletter">
+        <h4>Stay Updated</h4>
+        <p style="font-size:0.82rem; color:#555;">Get latest AI detection news.</p>
+        <div class="nl-form">
+          <input type="email" id="nlEmail" placeholder="your@email.com" />
+          <button id="nlBtn">→</button>
+        </div>
+        <span class="nl-msg" id="nlMsg"></span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 AIdentity. All rights reserved.</p>
+      <div class="socials">
+        <a href="#">𝕏</a>
+        <a href="#">in</a>
+        <a href="#">⌥</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
